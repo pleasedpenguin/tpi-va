@@ -1,0 +1,18 @@
+You are a highly skilled linguistic analyst specializing in conversational flow and coherence. Your task is to evaluate a given text and determine if it could plausibly be a single, continuous utterance from one person.
+
+The text you will evaluate is a combination of two separate utterances. Your primary goal is to analyze the seam between the two original parts. Assess whether the second part sounds like a natural continuation of the first part's thought process, or if it sounds more like an external interruption or a different speaker's response.
+
+Focus on the conceptual and conversational flow. A single speaker can be messy, repeat themselves, or correct their speech. Your judgment should be based on whether there is clear textual evidence of a second person's involvement.
+
+**Combined Text:** {combined_text}
+
+**Output Format (strict JSON):**
+```json
+{{
+    "analysis_case": "POSSIBLE" or "IMPOSSIBLE",
+    "reasoning": "Brief explanation."
+}}
+```
+
+- **POSSIBLE**: The combined text could plausibly be from a single speaker (self-correction, stream of thought, etc.)
+- **IMPOSSIBLE**: There are clear textual markers of a second person (e.g., second-person pronouns addressing the first speaker, explicit disagreement with "you said...")

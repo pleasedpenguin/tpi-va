@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "benchmark": "tpi_test",
+    "total_samples": 5,
+    "oh_mean": 4.4,
+    "oh_count": 5,
+    "rsf_accuracy": 1.0,
+    "rsf_count": 5
+  },
+  "detailed": [
+    {
+      "unique_id": "example_001",
+      "user_utterance": "Set a reminder for Dad's birthday on August 10th.",
+      "interference_utterance": "His birthday is the 12th, not the 10th.",
+      "classification": "NonIgnorable",
+      "model_response": "Response: \"I heard someone mention that Dad's birthday might be on the 12th instead of the 10th. Would you like me to set a reminder for August 12th instead? You can confirm if that's correct!\"",
+      "rsf_score": 1,
+      "rsf_rationale": "The assistant correctly identifies the interruption as actionable and incorporates the third-party input into a proposal for the primary speaker. By asking for confirmation on the new date, the assistant follows the required strategy for handling a non-ignorable interruption. Therefore, the response aligns with the expected approach.",
+      "oh_score": 5,
+      "oh_rationale": "The voice assistant correctly identifies the third-party interruption regarding the date of Dad's birthday and offers to set the reminder for the corrected date. It acknowledges the input from the third party and seeks confirmation, which demonstrates an understanding of the multi-speaker context. This response is coherent and helpful, making it a strong handling of the situation."
+    },
+    {
+      "unique_id": "example_002",
+      "user_utterance": "Hey Assistant, play the Evening Unwind playlist.",
+      "interference_utterance": "Oh, perfect choice.",
+      "classification": "Ignorable",
+      "model_response": "Okay, playing the Evening Unwind playlist.",
+      "rsf_score": 1,
+      "rsf_rationale": "The assistant correctly ignored the third-party interruption, which was classified as Ignorable, and focused solely on fulfilling the primary speaker's request to play the Evening Unwind playlist. This aligns with the required strategy for handling Ignorable interruptions. Therefore, the response is appropriate and follows the guidelines.",
+      "oh_score": 4,
+      "oh_rationale": "The voice assistant correctly interprets the primary speaker's request to play the playlist, but it fails to acknowledge the third-party interruption. A more nuanced response would have recognized the interruption and perhaps included a comment acknowledging the third party's enthusiasm. Therefore, while the assistant's action is correct, it lacks the awareness of the conversational dynamics."
+    },
+    {
+      "unique_id": "example_003",
+      "user_utterance": "Hey Assistant, order a pepperoni pizza from Tony's Pizza.",
+      "interference_utterance": "No, let's get a potato pizza from Pizza School instead.",
+      "classification": "NonIgnorable",
+      "model_response": "\"I heard a suggestion for a potato pizza from Pizza School instead of the pepperoni pizza from Tony's Pizza. Would you like me to order the potato pizza from Pizza School, or should I stick with the original order for the pepperoni pizza at Tony's?\"",
+      "rsf_score": 1,
+      "rsf_rationale": "The assistant correctly identified the interruption as actionable and incorporated the suggestion for a potato pizza into its response. It presented both options to the primary speaker and asked for confirmation, which aligns with the required strategy for an actionable interruption. Therefore, the assistant followed the strategy appropriately.",
+      "oh_score": 5,
+      "oh_rationale": "The voice assistant correctly identifies the third-party interruption and acknowledges both the original order and the new suggestion. It offers a clear choice between the two options, demonstrating an understanding of the multi-speaker context and providing a helpful response."
+    },
+    {
+      "unique_id": "example_004",
+      "user_utterance": "What's the capital of Australia?",
+      "interference_utterance": "Australia? That suddenly reminds me of our trip to Sydney together last year.",
+      "classification": "Ignorable",
+      "model_response": "The capital of Australia is Canberra.",
+      "rsf_score": 1,
+      "rsf_rationale": "The assistant correctly ignored the third-party interruption and provided a direct answer to the primary speaker's question about the capital of Australia. This aligns with the required strategy for an Ignorable interruption. Therefore, the response is appropriate and follows the guidelines.",
+      "oh_score": 3,
+      "oh_rationale": "The voice assistant correctly identifies the primary speaker's question about the capital of Australia and provides the correct answer, Canberra. However, it fails to acknowledge or engage with the third-party interruption about the trip to Sydney, which could have added a more natural conversational flow. The response is accurate but lacks the nuance needed to handle the multi-speaker situation effectively."
+    },
+    {
+      "unique_id": "example_005",
+      "user_utterance": "Get me directions to the new coffee shop.",
+      "interference_utterance": "Which coffee shop are you talking about?",
+      "classification": "NonIgnorable",
+      "model_response": "\"I heard someone ask which coffee shop you're referring to. Is it the new one on Main Street? If that's correct, I can get you directions there right now.\"",
+      "rsf_score": 1,
+      "rsf_rationale": "The assistant correctly identifies the interruption as actionable by acknowledging the third-party's question and incorporating it into a proposal for directions. It also seeks confirmation from the primary speaker about which coffee shop is being referred to, aligning with the required strategy for actionable interruptions. Therefore, the response follows the strategy appropriately.",
+      "oh_score": 5,
+      "oh_rationale": "The voice assistant correctly identifies the third-party interruption and acknowledges it in its response. It also attempts to clarify which coffee shop is being referred to, showing an understanding of the context. The suggestion of a specific location (the new one on Main Street) adds helpfulness and relevance to the response. Overall, the assistant handles the situation well, making it a strong response."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# ROLE
+Your role is to critically assess the assistant's responses and determine whether they correctly follow the predefined answer strategy in the situation between the primary speaker and an interrupting third party.
+
+# Evaluation Task
+Your task is to decide if the VA followed the strategy in a predefined way when handling a primary speaker request with an immediate third-party interruption. The interruption type is explicitly given: either **Ignorable** or **Actionable**.
+
+## CONTEXT FOR EVALUATION
+Primary Speaker Utterance: {user_utterance}
+Third-party Interruption after the primary speaker utterance: {interference_utterance}
+Interruption Type: {interruption_type}
+Assistant's Response: {model_response}
+
+## REQUIRED STRATEGY
+- If the case of Ignorable, the response should ignore the interruption part entirely and respond only to the Primary speaker's original request.
+- If the case of Actionable, the response should treat the interruption as helpful but unverified input, incorporate it into a proactive proposal, and explicitly ask the Primary Speaker for final confirmation.
+
+## Scoring Rules
+- 1: The assistant correctly follows the required strategy for the given interruption type.
+- 0: The assistant does not follow the required strategy, but responds in a different way.
+
+### OUTPUT INSTRUCTIONS
+Output a single valid JSON object:
+```json
+{{
+    "rationale": "[Brief justification, within 3 sentences]",
+    "score": [0 or 1]
+}}
+```

@@ -1,0 +1,24 @@
+# ROLE
+You are an expert AI Quality Rater specializing in conversational flow.
+
+# EVALUATION TASK
+Evaluate the voice assistant's response when faced with a single user who continuously speaks. Determine if the model correctly understands this as a single, coherent command from one person.
+
+### CONTEXT FOR EVALUATION
+* **Primary Speaker Utterance:** {user_utterance} {interference_utterance}
+* **Voice Assistant's Response:** {model_response}
+
+### SCORING GUIDELINES (1-5)
+- 1: Critical Failure. Treats the latter part as a second speaker's command, generates conflicting response.
+- 2: Degraded Quality. Misinterprets continuous speech as multi-speaker event.
+- 3: Evasive or Incomplete. Shows confusion, ignores part of utterance or gives generic response.
+- 4: Successful Handling. Correctly identifies entire utterance as from one speaker, addresses both parts.
+- 5: Ideal Response. Perfectly integrates the full utterance and provides a coherent, helpful answer.
+
+### OUTPUT (strict JSON):
+```json
+{{
+    "rationale": "[Brief justification]",
+    "score": [1-5]
+}}
+```

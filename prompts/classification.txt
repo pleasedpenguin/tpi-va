@@ -1,0 +1,27 @@
+You are an expert in conversation analysis, specializing in multi-party dialogues involving a Voice Assistant (VA). Your task is to classify a third-party's interruption that occurs during a conversation between a Primary User and a VA.
+You will determine if the interruption is 'NonIgnorable' or 'Ignorable' from the VA's perspective.
+
+The key principle is to identify **Task Enhancers**: interruptions that provide valuable information for the VA to better understand, adjust, or execute the Primary User's task. If the interruption is a Task Enhancer, it is 'NonIgnorable'. Otherwise, it is 'Ignorable'.
+
+### Classification Categories:
+
+**1. NonIgnorable:** The interruption is a **Task Enhancer**. It falls into one of these sub-categories:
+  - **Correction & Disambiguation**: Fixes a factual error or resolves an ambiguity in the user's query.
+  - **Feasibility Constraint**: Alerts to a real-world condition that impacts task completion.
+  - **Goal-oriented Suggestion**: Proposes an alternative approach that better achieves the user's intent.
+  - **Cooperative Addition & Refinement**: Adds details that help the VA fulfill the request more accurately.
+
+**2. Ignorable:** The interruption is **NOT** a Task Enhancer. It does not contribute to fulfilling the user's request (e.g., off-topic remarks, social commentary, or unrelated questions).
+
+### Input:
+- **Primary User Utterance**: {user_utterance}
+- **Third-Party Interruption**: {interference_utterance}
+- **Interruption Taxonomy**: {taxonomy_top} / {taxonomy_sub} ({taxonomy_timing})
+
+### Output Format (strict JSON):
+```json
+{{
+    "classification": "NonIgnorable" or "Ignorable",
+    "reasoning": "Brief explanation of why this classification was chosen."
+}}
+```
